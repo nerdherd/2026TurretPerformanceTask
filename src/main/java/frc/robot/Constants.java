@@ -9,6 +9,13 @@ import java.util.function.Function;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveModule.SteerRequestType;
+import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
+import com.ctre.phoenix6.configs.MotionMagicConfigs;
+import com.ctre.phoenix6.configs.MotorOutputConfigs;
+import com.ctre.phoenix6.configs.Slot0Configs;
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.configs.TalonFXSConfiguration;
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.ctre.phoenix6.swerve.SwerveRequest.ForwardPerspectiveValue;
 import com.limelightvision.Limelight;
@@ -24,6 +31,7 @@ import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.math.util.Units;
 
+import frc.robot.subsystems.template.TemplateSubsystem.SubsystemMode;
 import frc.robot.util.nerd_constants.NerdPIDConstants;
 import frc.robot.util.nerd_logging.Reportable.LOG_LEVEL;
 import frc.robot.util.nerd_math.MultiProfiledPIDController;
@@ -60,6 +68,36 @@ public final class Constants {
    * controls whether vision should be initialized
    */
   public static final boolean USE_VISION = true;
+
+  public static class TurretSwivelConstant {
+    public static final String kTurretSwivelName = "TurretSwivel";
+    public static final int kTurretSwivelMotorID = 17;
+    public static final SubsystemMode kTurretSwivelMode = SubsystemMode.POSITION;
+    public static final double kTurretSwivelDefaultValue = 0;
+    
+    //TODO make values reaal
+    private static final Slot0Configs kSlot0Configs = new Slot0Configs()
+      .withKP(0.5)
+      .withKI(0.5)
+      .withKD(0.5); 
+
+    private static final MotorOutputConfigs kMotorOutputConfigs = new MotorOutputConfigs()
+      .withNeutralMode(NeutralModeValue.Brake);
+
+    private static final MotionMagicConfigs kMotionMagicConfigs = new MotionMagicConfigs()
+      .withMotionMagicCruiseVelocity(18)
+      .withMotionMagicAcceleration(18);
+    
+    private static final CurrentLimitsConfigs kCurrentLimitConfigs = new CurrentLimitsConfigs()
+      .withStatorCurrentLimit(90)
+      .withStatorCurrentLimitEnable(true);
+    
+    private static final TalonFXConfiguration kTalonFXConfigs = new TalonFXConfiguration()
+      .withSlot0(kSlot0Configs)
+      .withMotorOutput(kMotorOutputConfigs)
+      .withMotionMagic(kMotionMagicConfigs)
+      .withCurrentLimits(kCurrentLimitConfigs);
+  }
  
   public static class ControllerConstants {
     public static final int kDriverControllerPort = 0;
